@@ -13,7 +13,7 @@ export default async function Home() {
   const [todayAPOD, apodGallery, marsPhotos, moonPhotos, asteroids] = await Promise.all([
     getTodayAPOD().catch((e) => { console.error('APOD today error:', e.message); return null }),
     getAPOD(12).catch((e) => { console.error('APOD gallery error:', e.message); return [] }),
-    getMarsPhotos('curiosity').catch((e) => { console.error('Mars photos error:', e.message); return [] }),
+    getMarsPhotos().catch((e) => { console.error('Mars photos error:', e.message); return [] }),
     getMoonPhotos().catch((e) => { console.error('Moon photos error:', e.message); return [] }),
     getNearEarthObjects().catch((e) => { console.error('Asteroids error:', e.message); return [] }),
   ])

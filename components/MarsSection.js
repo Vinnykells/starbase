@@ -1,30 +1,11 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import AnimatedSection from './AnimatedSection'
 
-const rovers = [
-  { id: 'curiosity',    name: 'Curiosity',    status: 'Active',   launched: '2011', emoji: '🤖' },
-  { id: 'perseverance', name: 'Perseverance', status: 'Active',   launched: '2020', emoji: '🔬' },
-  { id: 'opportunity',  name: 'Opportunity',  status: 'Complete', launched: '2003', emoji: '🏁' },
-]
-
-export default function MarsSection({ photos: initialPhotos }) {
+export default function MarsSection({ photos = [] }) {
   const [selected, setSelected] = useState(null)
-  const [activeRover, setActiveRover] = useState('curiosity')
-  const [photos, setPhotos] = useState(initialPhotos || [])
-  const [loading, setLoading] = useState(false)
-  const displayPhotos = photos.slice(0, 9)
-
-  useEffect(() => {
-    setLoading(true)
-    fetch(`/api/mars?rover=${activeRover}`)
-      .then((r) => r.json())
-      .then((data) => setPhotos(data))
-      .catch(() => setPhotos([]))
-      .finally(() => setLoading(false))
-  }, [activeRover])
 
   return (
     <section id="mars" className="py-32 px-6 relative">
@@ -50,43 +31,15 @@ export default function MarsSection({ photos: initialPhotos }) {
         </AnimatedSection>
 
         <AnimatedSection delay={0.2}>
-          <p className="text-lg text-space-gray text-center max-w-2xl mx-auto mb-12">
-            Real photographs taken by NASA rovers currently on the surface of Mars.
-            Updated daily as the rovers explore and transmit data back to Earth.
+          <p className="text-lg text-space-gray text-center max-w-2xl mx-auto mb-16">
+            A curated gallery of NASA rover photography from the surface of Mars —
+            panoramas, landscapes, and geological discoveries from Curiosity and Perseverance.
           </p>
         </AnimatedSection>
 
-        <AnimatedSection delay={0.3}>
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
-            {rovers.map((rover) => (
-              <motion.button
-                key={rover.id}
-                onClick={() => setActiveRover(rover.id)}
-                whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                className={`flex items-center gap-3 px-6 py-3 rounded-2xl border transition-all duration-200 ${
-                  activeRover === rover.id
-                    ? 'border-cosmic-orange/50 bg-cosmic-orange/10 text-white'
-                    : 'border-space-border bg-space-card text-space-gray hover:border-cosmic-orange/30'
-                }`}
-              >
-                <span className="text-xl">{rover.emoji}</span>
-                <div className="text-left">
-                  <p className="text-sm font-medium">{rover.name}</p>
-                  <p className="text-xs opacity-60">{rover.status} · {rover.launched}</p>
-                </div>
-                {rover.status === 'Active' && <span className="w-2 h-2 rounded-full bg-cosmic-green animate-pulse" />}
-              </motion.button>
-            ))}
-          </div>
-        </AnimatedSection>
-
-        {loading ? (
-          <div className="text-center py-20">
-            <p className="text-space-gray animate-pulse">Loading photos...</p>
-          </div>
-        ) : displayPhotos.length > 0 ? (
+        {photos.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {displayPhotos.map((photo, index) => (
+            {photos.slice(0, 9).map((photo, index) => (
               <AnimatedSection key={photo.id} delay={index * 0.05}>
                 <motion.div
                   whileHover={{ scale: 1.03, y: -4 }}
@@ -95,16 +48,13 @@ export default function MarsSection({ photos: initialPhotos }) {
                 >
                   <img
                     src={photo.img_src}
-                    alt={`Mars - ${photo.camera.full_name}`}
+                    alt={photo.camera.full_name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-space-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                    <p className="text-white text-xs font-medium">{photo.camera.full_name}</p>
-                    <p className="text-space-gray text-xs">Sol {photo.sol}</p>
-                  </div>
-                  <div className="absolute top-2 left-2 bg-space-black/70 backdrop-blur rounded-lg px-2 py-1">
-                    <span className="text-xs text-cosmic-orange font-mono">{photo.camera.name}</span>
+                    <p className="text-white text-xs font-medium line-clamp-2">{photo.camera.full_name}</p>
+                    <p className="text-space-gray text-xs">{photo.earth_date}</p>
                   </div>
                 </motion.div>
               </AnimatedSection>
@@ -113,8 +63,8 @@ export default function MarsSection({ photos: initialPhotos }) {
         ) : (
           <div className="text-center py-20 space-card rounded-3xl border border-space-border">
             <p className="text-4xl mb-4">🔴</p>
-            <p className="text-white text-xl font-medium mb-2">No photos available for this rover</p>
-            <p className="text-space-gray">Try selecting a different rover</p>
+            <p className="text-white text-xl font-medium mb-2">No photos available</p>
+            <p className="text-space-gray">Check back soon</p>
           </div>
         )}
 
@@ -156,21 +106,8 @@ export default function MarsSection({ photos: initialPhotos }) {
                 >✕</button>
               </div>
               <div className="p-6">
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    { label: 'Rover',      value: selected.rover.name },
-                    { label: 'Camera',     value: selected.camera.full_name },
-                    { label: 'Sol',        value: selected.sol },
-                    { label: 'Earth Date', value: selected.earth_date },
-                    { label: 'Status',     value: selected.rover.status },
-                    { label: 'Mission',    value: `${selected.rover.total_photos?.toLocaleString()} photos` },
-                  ].map((item) => (
-                    <div key={item.label} className="text-center">
-                      <p className="text-space-gray text-xs uppercase tracking-widest mb-1">{item.label}</p>
-                      <p className="text-white text-sm font-medium">{item.value}</p>
-                    </div>
-                  ))}
-                </div>
+                <h3 className="text-white font-semibold mb-1">{selected.camera.full_name}</h3>
+                <p className="text-space-gray text-sm">{selected.earth_date}</p>
               </div>
             </motion.div>
           </motion.div>
