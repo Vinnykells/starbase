@@ -3,23 +3,36 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import AnimatedSection from './AnimatedSection'
+import type { MoonPhoto } from '@/types/nasa'
 
-const categories = [
+type MoonCategoryId = 'apollo' | 'surface' | 'earthrise'
+
+interface MoonCategory {
+  id: MoonCategoryId
+  label: string
+  emoji: string
+}
+
+interface MoonSectionProps {
+  photos?: MoonPhoto[]
+}
+
+const categories: MoonCategory[] = [
   { id: 'apollo',    label: 'Apollo Missions', emoji: '🚀' },
   { id: 'surface',   label: 'Lunar Surface',   emoji: '🌑' },
   { id: 'earthrise', label: 'Earth & Moon',    emoji: '🌍' },
 ]
 
-export default function MoonSection({ photos: initialPhotos }) {
-  const [selected, setSelected]       = useState(null)
-  const [activeCategory, setActiveCategory] = useState('apollo')
-  const [photos, setPhotos]           = useState(initialPhotos || [])
-  const [loading, setLoading]         = useState(false)
+export default function MoonSection({ photos: initialPhotos }: MoonSectionProps) {
+  const [selected, setSelected]             = useState<MoonPhoto | null>(null)
+  const [activeCategory, setActiveCategory] = useState<MoonCategoryId>('apollo')
+  const [photos, setPhotos]                 = useState<MoonPhoto[]>(initialPhotos || [])
+  const [loading, setLoading]               = useState(false)
 
   useEffect(() => {
     setLoading(true)
     fetch(`/api/moon?category=${activeCategory}`)
-      .then((r) => r.json())
+      .then((r) => r.json() as Promise<MoonPhoto[]>)
       .then((data) => setPhotos(data))
       .catch(() => setPhotos([]))
       .finally(() => setLoading(false))

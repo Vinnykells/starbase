@@ -9,13 +9,16 @@ import Footer from '@/components/Footer'
 import Stars from '@/components/Stars'
 import { getTodayAPOD, getAPOD, getMarsPhotos, getMoonPhotos, getNearEarthObjects } from '@/lib/nasa'
 
+const getErrorMessage = (error: unknown): string =>
+  error instanceof Error ? error.message : String(error)
+
 export default async function Home() {
   const [todayAPOD, apodGallery, marsPhotos, moonPhotos, asteroids] = await Promise.all([
-    getTodayAPOD().catch((e) => { console.error('APOD today error:', e.message); return null }),
-    getAPOD(12).catch((e) => { console.error('APOD gallery error:', e.message); return [] }),
-    getMarsPhotos().catch((e) => { console.error('Mars photos error:', e.message); return [] }),
-    getMoonPhotos().catch((e) => { console.error('Moon photos error:', e.message); return [] }),
-    getNearEarthObjects().catch((e) => { console.error('Asteroids error:', e.message); return [] }),
+    getTodayAPOD().catch((e: unknown) => { console.error('APOD today error:', getErrorMessage(e)); return null }),
+    getAPOD(12).catch((e: unknown) => { console.error('APOD gallery error:', getErrorMessage(e)); return [] }),
+    getMarsPhotos().catch((e: unknown) => { console.error('Mars photos error:', getErrorMessage(e)); return [] }),
+    getMoonPhotos().catch((e: unknown) => { console.error('Moon photos error:', getErrorMessage(e)); return [] }),
+    getNearEarthObjects().catch((e: unknown) => { console.error('Asteroids error:', getErrorMessage(e)); return [] }),
   ])
 
   return (

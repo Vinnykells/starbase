@@ -3,7 +3,13 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
-const stats = [
+interface StatItem {
+  value: string
+  label: string
+  icon: string
+}
+
+const stats: StatItem[] = [
   { value: '60+',    label: 'Years of space exploration', icon: '🚀' },
   { value: '1,000+', label: 'Mars rover photos daily',    icon: '🔴' },
   { value: '2,000+', label: 'Near Earth objects tracked', icon: '☄️' },
@@ -11,7 +17,7 @@ const stats = [
 ]
 
 export default function StatsSection() {
-  const ref = useRef(null)
+  const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '0px 0px -50px 0px' })
 
   return (

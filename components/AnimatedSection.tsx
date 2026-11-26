@@ -1,10 +1,16 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { motion, useInView } from 'framer-motion'
 
-export default function AnimatedSection({ children, className = '', delay = 0 }) {
-  const ref = useRef(null)
+interface AnimatedSectionProps {
+  children: ReactNode
+  className?: string
+  delay?: number
+}
+
+export default function AnimatedSection({ children, className = '', delay = 0 }: AnimatedSectionProps) {
+  const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '0px 0px -50px 0px' })
 
   return (

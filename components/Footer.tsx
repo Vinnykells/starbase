@@ -3,6 +3,13 @@
 import { motion } from 'framer-motion'
 import AnimatedSection from './AnimatedSection'
 
+const footerLinks: { label: string; href: string }[] = [
+  { label: 'Picture of the Day', href: '#apod' },
+  { label: 'Mars', href: '#mars' },
+  { label: 'Moon', href: '#moon' },
+  { label: 'Asteroids', href: '#asteroids' },
+]
+
 export default function Footer() {
   return (
     <footer className="border-t border-cosmic-blue/10 px-6 pt-16 pb-10">
@@ -22,12 +29,7 @@ export default function Footer() {
             </div>
 
             <div className="flex items-center gap-8">
-              {[
-                { label: 'Picture of the Day', href: '#apod' },
-                { label: 'Mars', href: '#mars' },
-                { label: 'Moon', href: '#moon' },
-                { label: 'Asteroids', href: '#asteroids' },
-              ].map((link) => (
+              {footerLinks.map((link) => (
                 <button
                   key={link.label}
                   onClick={() => document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' })}

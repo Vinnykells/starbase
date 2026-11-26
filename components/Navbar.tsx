@@ -3,7 +3,12 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const navLinks = [
+interface NavLink {
+  label: string
+  href: string
+}
+
+const navLinks: NavLink[] = [
   { label: 'Picture of the Day', href: '#apod' },
   { label: 'Mars', href: '#mars' },
   { label: 'Moon', href: '#moon' },
@@ -20,7 +25,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const handleClick = (href) => {
+  const handleClick = (href: string) => {
     setMenuOpen(false)
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
   }

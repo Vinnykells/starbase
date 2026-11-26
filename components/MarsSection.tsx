@@ -3,9 +3,14 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import AnimatedSection from './AnimatedSection'
+import type { MarsPhoto } from '@/types/nasa'
 
-export default function MarsSection({ photos = [] }) {
-  const [selected, setSelected] = useState(null)
+interface MarsSectionProps {
+  photos?: MarsPhoto[]
+}
+
+export default function MarsSection({ photos = [] }: MarsSectionProps) {
+  const [selected, setSelected] = useState<MarsPhoto | null>(null)
 
   return (
     <section id="mars" className="py-32 px-6 relative">

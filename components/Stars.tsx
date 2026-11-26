@@ -3,11 +3,11 @@
 import { useEffect, useRef } from 'react'
 
 export default function Stars() {
-  const starsRef = useRef(null)
+  const starsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!starsRef.current) return
-    const stars = []
+    const stars: HTMLDivElement[] = []
     for (let i = 0; i < 150; i++) {
       const star = document.createElement('div')
       const size = Math.random() * 2.5 + 0.5

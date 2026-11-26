@@ -3,9 +3,14 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import AnimatedSection from './AnimatedSection'
+import type { APODItem } from '@/types/nasa'
 
-export default function APODSection({ photos }) {
-  const [selected, setSelected] = useState(null)
+interface APODSectionProps {
+  photos: APODItem[]
+}
+
+export default function APODSection({ photos }: APODSectionProps) {
+  const [selected, setSelected] = useState<APODItem | null>(null)
   const images = photos?.filter((p) => p.media_type === 'image') || []
 
   return (

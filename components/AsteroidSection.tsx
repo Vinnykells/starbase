@@ -2,8 +2,18 @@
 
 import { motion } from 'framer-motion'
 import AnimatedSection from './AnimatedSection'
+import type { NearEarthObject } from '@/types/nasa'
 
-function getThreatLevel(asteroid) {
+interface ThreatLevel {
+  level: 'High' | 'Medium' | 'Low'
+  color: string
+}
+
+interface AsteroidSectionProps {
+  asteroids: NearEarthObject[]
+}
+
+function getThreatLevel(asteroid: NearEarthObject): ThreatLevel {
   const distance = parseFloat(asteroid.close_approach_data[0].miss_distance.kilometers)
   const isHazardous = asteroid.is_potentially_hazardous_asteroid
   if (isHazardous && distance < 1000000) return { level: 'High',   color: 'text-red-400 border-red-500/30 bg-red-500/10' }
@@ -11,17 +21,17 @@ function getThreatLevel(asteroid) {
   return                                         { level: 'Low',    color: 'text-green-400 border-green-500/30 bg-green-500/10' }
 }
 
-function formatDistance(km) {
+function formatDistance(km: string): string {
   const d = parseFloat(km)
   return d > 1000000 ? `${(d / 1000000).toFixed(2)}M km` : `${Math.round(d).toLocaleString()} km`
 }
 
-function formatSize(min, max) {
+function formatSize(min: number, max: number): string {
   const avgM = ((min + max) / 2) * 1000
   return avgM > 1000 ? `~${(avgM / 1000).toFixed(1)} km` : `~${Math.round(avgM)} m`
 }
 
-export default function AsteroidSection({ asteroids }) {
+export default function AsteroidSection({ asteroids }: AsteroidSectionProps) {
   return (
     <section id="asteroids" className="py-32 px-6 relative">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cosmic-purple/30 to-transparent" />

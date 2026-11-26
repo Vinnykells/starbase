@@ -1,8 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { APODItem } from "@/types/nasa";
 
-export default function Hero({ apod }) {
+interface HeroProps {
+  apod: APODItem | null;
+}
+
+const highlights: { icon: string; label: string }[] = [
+  { icon: "🌍", label: "Real NASA Data" },
+  { icon: "🔴", label: "Mars Rover Photos" },
+  { icon: "☄️", label: "Live Asteroid Tracker" },
+  { icon: "🌠", label: "Daily Space Images" },
+];
+
+export default function Hero({ apod }: HeroProps) {
   const scrollToAPOD = () =>
     document.querySelector("#apod")?.scrollIntoView({ behavior: "smooth" });
 
@@ -104,12 +116,7 @@ export default function Hero({ apod }) {
           transition={{ delay: 0.9 }}
           className="flex flex-wrap items-center justify-center gap-8"
         >
-          {[
-            { icon: "🌍", label: "Real NASA Data" },
-            { icon: "🔴", label: "Mars Rover Photos" },
-            { icon: "☄️", label: "Live Asteroid Tracker" },
-            { icon: "🌠", label: "Daily Space Images" },
-          ].map((item) => (
+          {highlights.map((item) => (
             <div key={item.label} className="flex items-center gap-2">
               <span className="text-sm">{item.icon}</span>
               <span className="text-xs text-space-gray">{item.label}</span>
