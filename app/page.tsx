@@ -9,6 +9,8 @@ import Footer from '@/components/Footer'
 import Stars from '@/components/Stars'
 import { getTodayAPOD, getAPOD, getMarsPhotos, getMoonPhotos, getNearEarthObjects } from '@/lib/nasa'
 
+export const revalidate = 3600
+
 const getErrorMessage = (error: unknown): string =>
   error instanceof Error ? error.message : String(error)
 

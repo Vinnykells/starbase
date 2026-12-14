@@ -20,17 +20,14 @@ export default function Hero({ apod }: HeroProps) {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center px-6 pt-20 overflow-hidden">
-      {apod?.url && apod?.media_type === "image" && (
-        <div className="absolute inset-0 z-0">
-          <img
-            src={apod.url}
-            alt={apod.title}
-            className="w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-space-black via-space-black/70 to-space-black/40" />
-          <div className="absolute inset-0 bg-gradient-to-r from-space-black/80 to-transparent" />
-        </div>
-      )}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="/images/Milky_Way_Lencois.jpg"
+          alt="Eye in the Sky: The Milky Way over Lençóis"
+          className="w-full h-full object-cover opacity-50"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-space-black via-space-black/20 to-space-black/30" />
+      </div>
 
       <div className="absolute inset-0 pointer-events-none z-0">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-cosmic-blue/5 blur-[150px]" />
